@@ -1,0 +1,973 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 With My princess Riya ♡</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+[hidden]{
+    display:none !important;
+}
+
+body{
+    min-height:100vh;
+    min-height:100dvh;
+    background:radial-gradient(
+        ellipse at top,
+        #382039,
+        #181222 60%,
+        #100d19
+    );
+    color:#ffe7ef;
+    font-family:'Trebuchet MS',sans-serif;
+    overflow-x:hidden;
+}
+
+button{
+    font-family:inherit;
+    cursor:pointer;
+    border:none;
+    -webkit-tap-highlight-color:transparent;
+    transition:transform .2s;
+}
+
+button:active{
+    transform:scale(.95);
+}
+
+/* Floating Stars */
+
+#stars{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.star{
+    position:absolute;
+    background:#ffe4b6;
+    border-radius:50%;
+    animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:.15;}
+    to{opacity:1;}
+}
+
+/* Main Mobile Layout */
+
+.app{
+    width:100%;
+    max-width:440px;
+    min-height:100vh;
+    min-height:100dvh;
+    padding:20px;
+    margin:auto;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:16px;
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header h3{
+    font-family:Georgia,serif;
+    font-size:22px;
+    font-weight:normal;
+    color:#ffc4da;
+}
+
+header small{
+    font-size:10px;
+    color:#c0a1b8;
+}
+
+#musicBtn{
+    padding:10px 16px;
+    border-radius:30px;
+    color:#ffe2ed;
+    background:#ffffff15;
+    border:1px solid #ffffff25;
+}
+
+/* Progress Bar */
+
+#progress{
+    display:flex;
+    gap:5px;
+}
+
+#progress span{
+    height:3px;
+    flex:1;
+    border-radius:5px;
+    background:#ffffff20;
+}
+
+#progress span.active{
+    background:#ef9cbd;
+    box-shadow:0 0 8px #ef9cbd;
+}
+
+/* Story Card */
+
+.card{
+    min-height:370px;
+    background:#ffffff09;
+    border:1px solid #ffffff20;
+    border-radius:24px;
+    padding:23px 20px;
+    backdrop-filter:blur(12px);
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+    box-shadow:0 15px 50px #00000025;
+    touch-action:pan-y;
+}
+
+.card.animate{
+    animation:appear .5s ease;
+}
+
+@keyframes appear{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.label{
+    color:#d9af98;
+    font-size:10px;
+    letter-spacing:3px;
+}
+
+#emoji{
+    font-size:55px;
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    50%{transform:translateY(-8px);}
+}
+
+#year{
+    font-family:Georgia,serif;
+    font-size:clamp(28px,9vw,43px);
+    color:#f9d7a0;
+    text-shadow:0 0 25px #e4b88650;
+}
+
+#title{
+    font-family:Georgia,serif;
+    font-weight:normal;
+    font-size:clamp(25px,7vw,32px);
+    color:#ffbdd6;
+    line-height:1.2;
+}
+
+#message{
+    font-size:15px;
+    line-height:1.75;
+    color:#f0d5e5;
+    white-space:pre-line;
+}
+
+#photo{
+    width:100%;
+    height:clamp(140px,26dvh,230px);
+    object-fit:contain;
+    background:#ffffff08;
+    border:5px solid #fff0ec;
+    border-radius:12px;
+    transform:rotate(-2deg);
+    box-shadow:0 8px 25px #00000040;
+}
+
+.signature{
+    font-family:Georgia,serif;
+    font-style:italic;
+    color:#c99bb4;
+    font-size:13px;
+}
+
+/* Navigation */
+
+.navigation{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.navigation button{
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    color:#ffc9df;
+    background:#ffffff14;
+    border:1px solid #ffffff20;
+    font-size:26px;
+}
+
+.navigation button:disabled{
+    opacity:.3;
+}
+
+#pageCount{
+    font-size:12px;
+    color:#cba6bc;
+}
+
+.main-btn{
+    width:100%;
+    border-radius:30px;
+    padding:14px 20px;
+    font-size:14px;
+    font-weight:bold;
+    color:white;
+    background:linear-gradient(
+        135deg,#df82a4,#b85a91
+    );
+    box-shadow:0 8px 25px #df82a430;
+}
+
+footer{
+    text-align:center;
+    font-size:10px;
+    color:#a789a1;
+}
+
+/* Midnight Countdown */
+
+#countdown{
+    display:flex;
+    gap:8px;
+    width:100%;
+}
+
+.time-box{
+    flex:1;
+    min-width:0;
+    padding:10px 3px;
+    background:#ffffff0c;
+    border-radius:12px;
+}
+
+.time-box strong{
+    display:block;
+    font-size:23px;
+    color:#ffd8a1;
+}
+
+.time-box small{
+    font-size:9px;
+    color:#c9abc0;
+}
+
+/* Surprise Popup */
+
+dialog{
+    width:calc(100% - 36px);
+    max-width:370px;
+    max-height:85dvh;
+    overflow:auto;
+    margin:auto;
+    border:1px solid #b66b91;
+    padding:28px 22px;
+    border-radius:25px;
+    background:linear-gradient(
+        145deg,#382039,#211729
+    );
+    color:#ffe6ef;
+    text-align:center;
+}
+
+dialog::backdrop{
+    background:#08050bc9;
+    backdrop-filter:blur(6px);
+}
+
+dialog[open]{
+    animation:appear .4s ease;
+}
+
+dialog h2{
+    font-family:Georgia,serif;
+    font-weight:normal;
+    color:#ffc4d9;
+    margin:15px 0;
+}
+
+dialog p{
+    line-height:1.8;
+    font-size:15px;
+    margin-bottom:22px;
+}
+
+.popup-emoji{
+    font-size:55px;
+}
+
+/* Fireworks */
+
+#fireworks{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:10;
+    overflow:hidden;
+}
+
+.spark{
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    position:absolute;
+    animation:explode 1.3s ease-out forwards;
+}
+
+@keyframes explode{
+    from{
+        opacity:1;
+        transform:translate(0,0) scale(1);
+    }
+    to{
+        opacity:0;
+        transform:translate(var(--x),var(--y))
+                  scale(.2);
+    }
+}
+
+/* Small Phones */
+
+@media(max-height:700px){
+
+    .app{
+        padding:14px 17px;
+        gap:10px;
+    }
+
+    .card{
+        min-height:300px;
+        padding:18px 16px;
+        gap:10px;
+    }
+
+    #message{
+        font-size:14px;
+        line-height:1.6;
+    }
+
+    #photo{
+        height:145px;
+    }
+
+    #emoji{
+        font-size:42px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    *,*::before,*::after{
+        animation:none !important;
+        transition:none !important;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="stars" aria-hidden="true"></div>
+<div id="fireworks" aria-hidden="true"></div>
+
+<main class="app">
+
+    <header>
+
+        <div>
+            <h3>for my riyaaaa ♡</h3>
+            <small>from your ashuuu</small>
+        </div>
+
+        <button id="musicBtn">♫ Play</button>
+
+    </header>
+
+    <audio id="song" loop preload="none"
+           src="song/song.mp3"></audio>
+
+    <div id="progress"></div>
+
+    <article class="card" id="card">
+
+        <div class="label">365 more days ahead of uss</div>
+
+        <div id="emoji"></div>
+
+        <div id="year" hidden>2026 → 2027</div>
+
+        <img id="photo" alt="My favourite hooomannn" hidden>
+
+        <h1 id="title"></h1>
+
+        <p id="message"></p>
+
+        <div id="countdown" hidden>
+
+            <div class="time-box">
+                <strong id="days">00</strong>
+                <small>DAYS</small>
+            </div>
+
+            <div class="time-box">
+                <strong id="hours">00</strong>
+                <small>HOURS</small>
+            </div>
+
+            <div class="time-box">
+                <strong id="minutes">00</strong>
+                <small>MINUTES</small>
+            </div>
+
+            <div class="time-box">
+                <strong id="seconds">00</strong>
+                <small>SECONDS</small>
+            </div>
+
+        </div>
+
+        <p id="countdownDone" hidden>
+            Happppyyyyy new Yeaarrrrr, my loveeee! ♡
+        </p>
+
+        <div class="signature">
+            with all my hearttt, Ashuuu ♡
+        </div>
+
+    </article>
+
+    <div class="navigation">
+
+        <button id="prev" aria-label="Previous page">‹</button>
+
+        <span id="pageCount"></span>
+
+        <button id="next" aria-label="Next page">›</button>
+
+    </div>
+
+    <button class="main-btn" id="surpriseBtn">
+        A little wish for you my princesss 💌
+    </button>
+
+    <footer>
+        New year, Same favourite girl, Always and forever
+    </footer>
+
+</main>
+
+<dialog id="popup">
+
+    <div class="popup-emoji">💝</div>
+
+    <h2 id="popupTitle">My one and only new year's wish</h2>
+
+    <p id="popupText"></p>
+
+    <button class="main-btn" id="closePopup">
+        Hehe, that smile looks adorable on youuu ♡
+    </button>
+
+</dialog>
+
+<script>
+
+// ==========================
+// YOUR PERSONAL MESSAGES
+// ==========================
+
+const pages = [
+
+    {
+        emoji:"💗",
+        year:true,
+        title:"Hiii, my pretty Riyaaa!",
+        message:
+`Before another year begins for uss, I wanted to give you a little something.
+
+Something you can open whenever you miss me, whenever you need a smile, or whenever you want to remember how much I love you.`
+    },
+
+    {
+        photo:"images/pic1.jpg",
+        title:"My favourite part of 2026",
+        message:
+`Out of all things this year gave me, having you in my life is something I'll always be grateful for, for the rest of my life.
+
+Look at youuu. How can someone be so adorableeeee?`
+    },
+
+    {
+        photo:"images/pic2.jpg",
+        title:"My pretty little hoomannn",
+        message:
+`I love your smile, your cute giggles, the way you talk and all those little things about you.
+
+Even the things you don't think are special will always be special to me.`
+    },
+
+    {
+        photo:"images/pic3.jpg",
+        title:"Always and forever my adorable princess",
+        message:
+`The random convoss, the teasing, the laughter and the moments when we talk about absolutely nothing (leon haha jk).
+
+Those are the little things I never want to stop having with you.`
+    },
+
+    {
+        emoji:"🌷",
+        title:"A little promise for 2027",
+        message:
+`I want to make more memories with you, experience life with you, listen to your cute talks, celebrate your victories and comfort you through your difficult days.
+
+And obviously, annoy you a little extra. Hehehe.`
+    },
+
+    {
+        photo:"images/pic4.jpg",
+        title:"cant get enough of youuu, please.",
+        message:
+`more smiles, more kisses, more beautiful pictures, more silly arguments about who loves whom more.
+
+If I could ask for anything this new year, I'd ask for more time with you hehe.`
+    },
+
+    {
+        emoji:"🥂",
+        year:true,
+        countdown:true,
+        title:"Here's to another yearrr ",
+        message:
+`Whatever this new year brings, I hope it is gentle to you and gives you all the happiness you deserve.
+
+Happy New Year, my beautiful Riyaaaaa.`
+    },
+
+    {
+        emoji:"💝",
+        title:"365 more days of choosing you and only youuu.",
+        message:
+`New year, same favourite girl.
+
+Thank youuu for being youuu babyyy, ill forever be gratefu for you.
+ Thank you for making my life a so much more brighter and my heart a happier than everrrr.
+
+I love youuuuu till my last breath, Riyaaaaa.
+
+Happy 2027, my loveee. ♡`
+    }
+
+];
+
+
+// ==========================
+// PAGE NAVIGATION
+// ==========================
+
+const $ = id => document.getElementById(id);
+
+let currentPage = 0;
+
+pages.forEach(()=>{
+
+    $("progress").appendChild(
+        document.createElement("span")
+    );
+
+});
+
+$("photo").onerror = ()=>{
+
+    $("photo").hidden = true;
+    $("emoji").hidden = false;
+    $("emoji").textContent = "💗";
+
+};
+
+function showPage(){
+
+    const data = pages[currentPage];
+
+    $("title").textContent = data.title;
+    $("message").textContent = data.message;
+
+    $("emoji").textContent = data.emoji || "";
+    $("emoji").hidden = !data.emoji;
+
+    $("year").hidden = !data.year;
+
+    if(data.photo){
+
+        $("photo").hidden = false;
+        $("photo").src = data.photo;
+
+    }else{
+
+        $("photo").hidden = true;
+        $("photo").removeAttribute("src");
+
+    }
+
+    $("countdown").hidden = !data.countdown;
+
+    $("countdownDone").hidden = true;
+
+    document.querySelectorAll("#progress span")
+        .forEach((bar,i)=>{
+
+            bar.classList.toggle(
+                "active",i<=currentPage
+            );
+
+        });
+
+    $("pageCount").textContent =
+        (currentPage+1)+" / "+pages.length;
+
+    $("prev").disabled = currentPage===0;
+
+    $("next").textContent =
+        currentPage===pages.length-1 ? "↻" : "›";
+
+    $("surpriseBtn").textContent =
+        currentPage===pages.length-1
+        ? "One last surprise 🎆"
+        : "A lil wish for you 💌";
+
+    $("card").classList.remove("animate");
+
+    void $("card").offsetWidth;
+
+    $("card").classList.add("animate");
+
+    updateCountdown();
+
+}
+
+$("next").onclick=()=>{
+
+    currentPage=(currentPage+1)%pages.length;
+    showPage();
+
+};
+
+$("prev").onclick=()=>{
+
+    if(currentPage>0){
+
+        currentPage--;
+        showPage();
+
+    }
+
+};
+
+
+// ==========================
+// MOBILE SWIPE
+// ==========================
+
+let startX=0;
+let startY=0;
+
+$("card").addEventListener("touchstart",e=>{
+
+    startX=e.changedTouches[0].clientX;
+    startY=e.changedTouches[0].clientY;
+
+},{passive:true});
+
+$("card").addEventListener("touchend",e=>{
+
+    const dx=e.changedTouches[0].clientX-startX;
+    const dy=e.changedTouches[0].clientY-startY;
+
+    if(Math.abs(dx)>Math.abs(dy)*1.4){
+
+        if(dx < -50) $("next").click();
+
+        if(dx > 50) $("prev").click();
+
+    }
+
+},{passive:true});
+
+
+// ==========================
+// MUSIC PLAYER
+// ==========================
+
+const song=$("song");
+
+$("musicBtn").onclick=async()=>{
+
+    if(song.paused){
+
+        try{
+
+            await song.play();
+
+        }catch{
+
+            alert("Check that song/song.mp3 exists.");
+
+        }
+
+    }else{
+
+        song.pause();
+
+    }
+
+};
+
+song.addEventListener("play",()=>{
+
+    $("musicBtn").textContent="Ⅱ Pause";
+
+});
+
+song.addEventListener("pause",()=>{
+
+    $("musicBtn").textContent="♫ Play";
+
+});
+
+
+// ==========================
+// NEW YEAR COUNTDOWN (IST)
+// ==========================
+
+const newYear =
+    new Date("2027-01-01T00:00:00+05:30").getTime();
+
+function updateCountdown(){
+
+    if(!pages[currentPage].countdown) return;
+
+    const remaining = newYear-Date.now();
+
+    if(remaining<=0){
+
+        $("countdown").hidden=true;
+        $("countdownDone").hidden=false;
+
+        return;
+
+    }
+
+    const total=Math.floor(remaining/1000);
+
+    $("days").textContent=
+        String(Math.floor(total/86400)).padStart(2,"0");
+
+    $("hours").textContent=
+        String(Math.floor(total/3600)%24).padStart(2,"0");
+
+    $("minutes").textContent=
+        String(Math.floor(total/60)%60).padStart(2,"0");
+
+    $("seconds").textContent=
+        String(total%60).padStart(2,"0");
+
+}
+
+setInterval(updateCountdown,1000);
+
+
+// ==========================
+// TWINKLING BACKGROUND
+// ==========================
+
+for(let i=0;i<65;i++){
+
+    const star=document.createElement("span");
+
+    star.className="star";
+
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+
+    const size=1+Math.random()*3;
+
+    star.style.width=size+"px";
+    star.style.height=size+"px";
+
+    star.style.animationDelay=Math.random()*4+"s";
+
+    $("stars").appendChild(star);
+
+}
+
+
+// ==========================
+// FIREWORKS
+// ==========================
+
+function firework(){
+
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches)
+        return;
+
+    const x=window.innerWidth*(.15+Math.random()*.7);
+    const y=window.innerHeight*(.1+Math.random()*.6);
+
+    const colors=[
+        "#ff9cc7",
+        "#ffd994",
+        "#ffffff",
+        "#cfa3ff"
+    ];
+
+    for(let i=0;i<30;i++){
+
+        const spark=document.createElement("span");
+
+        spark.className="spark";
+
+        spark.style.left=x+"px";
+        spark.style.top=y+"px";
+
+        spark.style.background=
+            colors[Math.floor(Math.random()*colors.length)];
+
+        const angle=i/30*Math.PI*2;
+        const distance=45+Math.random()*100;
+
+        spark.style.setProperty(
+            "--x",Math.cos(angle)*distance+"px"
+        );
+
+        spark.style.setProperty(
+            "--y",Math.sin(angle)*distance+"px"
+        );
+
+        $("fireworks").appendChild(spark);
+
+        setTimeout(()=>spark.remove(),1400);
+
+    }
+
+}
+
+
+// ==========================
+// CUTE SECRET POPUPS
+// ==========================
+
+const wishes=[
+
+    "I wish you nothing but happiness, good health, beautiful memories and all the love your little heart deserves.",
+
+    "May your 2027 be filled with cute outfits, delicious food, forehead kisses and unlimited cuddles from me hehe(imma spoil you more).",
+
+    "I hope you achieve everything you've been dreaming about. I'll always be cheering for you and supporting you, my pretty girl.",
+
+    "My favourite New Year's resolution? Making you smile a little more every day and spoil you moreee. Hehehe.",
+
+    "Out of all the wishes I could make tonight, my favourite one is simply more time with youuu."
+
+];
+
+let wishIndex=0;
+let fireworksTimer;
+
+$("surpriseBtn").onclick=()=>{
+
+    if(currentPage===pages.length-1){
+
+        clearInterval(fireworksTimer);
+
+        let bursts=0;
+
+        firework();
+
+        fireworksTimer=setInterval(()=>{
+
+            firework();
+            bursts++;
+
+            if(bursts>=12){
+
+                clearInterval(fireworksTimer);
+
+                $("popupTitle").textContent=
+                    "Happy New Year, my loveeeeee";
+
+                $("popupText").textContent=
+                    "No matter how many years go by, i'll never stop finding reasons to fall in love with you and Here's to another beautiful year, Riyaaaa. I love youuuuu ♡";
+
+                $("popup").showModal();
+
+            }
+
+        },250);
+
+    }else{
+
+        $("popupTitle").textContent=
+            "A little wish for you";
+
+        $("popupText").textContent=
+            wishes[wishIndex];
+
+        wishIndex=(wishIndex+1)%wishes.length;
+
+        $("popup").showModal();
+
+    }
+
+};
+
+$("closePopup").onclick=()=>{
+
+    $("popup").close();
+
+};
+
+showPage();
+
+</script>
+
+</body>
+</html>
